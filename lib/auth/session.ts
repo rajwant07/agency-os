@@ -1,10 +1,11 @@
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { getDefaultRedirect, isInternalRole } from "@/lib/permissions";
 import { hasSupabaseAuthEnv } from "@/lib/supabase/config";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { Profile } from "@/lib/types";
 
-export async function getCurrentSession() {
+export const getCurrentSession = cache(async function getCurrentSession() {
   if (!hasSupabaseAuthEnv()) {
     return null;
   }
@@ -15,9 +16,9 @@ export async function getCurrentSession() {
   } = await supabase.auth.getSession();
 
   return session;
-}
+});
 
-export async function getCurrentProfile(): Promise<Profile | null> {
+export const getCurrentProfile = cache(async function getCurrentProfile(): Promise<Profile | null> {
   const session = await getCurrentSession();
 
   if (!session) {
@@ -36,7 +37,7 @@ export async function getCurrentProfile(): Promise<Profile | null> {
   }
 
   return (data ? { ...data, client_id: null } : null) as Profile | null;
-}
+});
 
 export async function requireAuthenticatedProfile() {
   const profile = await getCurrentProfile();

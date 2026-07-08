@@ -56,8 +56,16 @@ export function DateRangeFilter({
       params.delete("end");
     }
 
-    router.push(`${pathname}?${params.toString()}` as Route);
-    router.refresh();
+    const nextQuery = params.toString();
+    const currentQuery = searchParams.toString();
+    const nextPath = nextQuery ? `${pathname}?${nextQuery}` : pathname;
+    const currentPath = currentQuery ? `${pathname}?${currentQuery}` : pathname;
+
+    if (nextPath === currentPath) {
+      router.refresh();
+    } else {
+      router.push(nextPath as Route);
+    }
   }
 
   return (
