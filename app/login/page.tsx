@@ -12,10 +12,10 @@ export default async function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen px-4 py-8 sm:px-6">
-      <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-4xl items-center justify-center">
-        <div className="w-full rounded-[34px] bg-card p-4 shadow-soft ring-1 ring-border/70 sm:p-6">
-          <div className="grid gap-6">
+    <main className="h-dvh overflow-hidden p-1.5 sm:p-2 lg:p-3">
+      <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-[30px] bg-card shadow-soft ring-1 ring-border/70">
+        <div className="h-full w-full overflow-y-auto p-4 sm:p-6">
+          <div className="mx-auto grid min-h-full max-w-3xl content-center gap-5">
             <PageHeader
               title="Login"
               description="Sign in with Supabase Auth. Successful logins redirect by role to the internal dashboard or client portal."

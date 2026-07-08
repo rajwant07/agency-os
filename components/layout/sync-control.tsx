@@ -1,5 +1,6 @@
 "use client";
 
+import { clsx } from "clsx";
 import { useActionState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useFormStatus } from "react-dom";
@@ -46,11 +47,12 @@ export function SyncControl({ scope }: { scope: SyncActionScope }) {
       </form>
       {state.message ? (
         <div
-          className={`max-w-[360px] rounded-[24px] border bg-card px-4 py-3 text-sm shadow-soft ${
+          className={clsx(
+            "max-w-[360px] rounded-[24px] border bg-card px-4 py-3 text-sm shadow-soft",
             state.ok ? "border-primary/15 text-foreground ring-1 ring-accent/15" : "border-danger/20 text-foreground ring-1 ring-danger/10"
-          }`}
+          )}
         >
-          <p className={`font-semibold ${state.ok ? "text-primary" : "text-danger"}`}>{state.message}</p>
+          <p className={clsx("font-semibold", state.ok ? "text-primary" : "text-danger")}>{state.message}</p>
           {state.ok ? (
             <p className="mt-1 text-foreground/70">
               {state.successfulClients}/{state.syncedClients} client syncs succeeded
@@ -60,11 +62,11 @@ export function SyncControl({ scope }: { scope: SyncActionScope }) {
           {state.results.length ? (
             <div className="mt-3 space-y-2">
               {state.results.slice(0, 3).map((result) => (
-                <div key={`${result.client_name}-${result.status}`} className="rounded-2xl border border-border/70 bg-card-muted/70 px-3 py-2">
+                <div key={`${result.client_name}-${result.status}`} className="rounded-2xl border border-border/70 bg-[rgb(var(--card-muted))]/70 px-3 py-2">
                   <p className="text-sm font-medium">{result.client_name}</p>
                   <p className="mt-1 text-xs uppercase tracking-[0.22em] text-foreground/50">{result.status}</p>
                   {result.status === "success" ? (
-                    <p className="mt-1 text-xs text-foreground/68">
+                    <p className="mt-1 text-xs text-foreground/70">
                       Leads {result.total_leads ?? 0} | Bookings {result.total_bookings ?? 0}
                     </p>
                   ) : null}
@@ -72,7 +74,7 @@ export function SyncControl({ scope }: { scope: SyncActionScope }) {
                 </div>
               ))}
               {state.results.length > 3 ? (
-                <p className="text-xs text-foreground/58">+{state.results.length - 3} more client results</p>
+                <p className="text-xs text-foreground/60">+{state.results.length - 3} more client results</p>
               ) : null}
             </div>
           ) : null}

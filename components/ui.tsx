@@ -64,7 +64,7 @@ export function PageHeader({
   eyebrow?: string;
 }) {
   return (
-    <div className="overflow-hidden rounded-[30px] bg-[linear-gradient(135deg,rgba(255,255,255,0.98),rgba(241,238,255,0.92)_54%,rgba(224,242,254,0.9))] p-6 shadow-soft ring-1 ring-border/70">
+    <div className="overflow-hidden rounded-[30px] bg-[linear-gradient(135deg,rgb(var(--card)),rgb(var(--muted))_54%,rgb(var(--accent-soft)_/_0.35))] p-6 shadow-soft ring-1 ring-border/70">
       <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary/70">{eyebrow}</p>
@@ -82,7 +82,7 @@ export function Badge({
   tone = "neutral"
 }: PropsWithChildren<{ tone?: "neutral" | "success" | "warning" }>) {
   const styles = {
-    neutral: "bg-muted text-foreground/72 ring-1 ring-primary/10",
+    neutral: "bg-muted text-foreground/70 ring-1 ring-primary/10",
     success: "bg-accent-soft text-primary ring-1 ring-accent/20",
     warning: "bg-danger/10 text-danger ring-1 ring-danger/15"
   };

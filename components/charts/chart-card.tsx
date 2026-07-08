@@ -30,7 +30,7 @@ export function ChartCard({
           const width = total ? Math.min((spend / total) * 100 * 4, 100) : 0;
 
           return (
-            <div key={row.id} className="rounded-3xl bg-card-muted/70 p-4 ring-1 ring-border/70">
+            <div key={row.id} className="rounded-3xl bg-[rgb(var(--card-muted))]/70 p-4 ring-1 ring-border/70">
               <p className="truncate text-xs font-semibold text-foreground/55">{row.video_name ?? "Untitled"}</p>
               <div className="mt-4 h-24 overflow-hidden rounded-2xl bg-muted">
                 <div

@@ -18,7 +18,7 @@ export default function DashboardSettingsPage() {
       <PageSection>
         <div className="grid gap-3">
           {items.map((item) => (
-            <div key={item} className="rounded-2xl bg-card-muted/70 px-4 py-3 text-sm font-semibold text-foreground/70 ring-1 ring-border/70">{item}</div>
+            <div key={item} className="rounded-2xl bg-[rgb(var(--card-muted))]/70 px-4 py-3 text-sm font-semibold text-foreground/70 ring-1 ring-border/70">{item}</div>
           ))}
         </div>
       </PageSection>

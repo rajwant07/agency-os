@@ -46,6 +46,12 @@ body {
     rgb(var(--background));
 }
 
+html.dark body {
+  background:
+    linear-gradient(135deg, rgba(15, 23, 42, 0.98) 0%, rgba(30, 41, 59, 0.96) 45%, rgba(20, 184, 166, 0.18) 100%),
+    rgb(var(--background));
+}
+
 a {
   @apply text-primary no-underline;
 }

@@ -77,7 +77,7 @@ export function DateRangeFilter({
             key={item}
             type="button"
             onClick={() => updateParams(item, item === "custom_range" ? start : undefined, item === "custom_range" ? end : undefined)}
-            className={`rounded-full border px-3 py-1.5 text-xs font-semibold capitalize transition ${item === preset ? "border-primary/15 bg-muted text-primary shadow-sm" : "border-border/70 bg-card-muted text-foreground/70 hover:border-primary/20 hover:bg-muted/70 hover:text-foreground"}`}
+            className={`rounded-full border px-3 py-1.5 text-xs font-semibold capitalize transition ${item === preset ? "border-primary/15 bg-muted text-primary shadow-sm" : "border-border/70 bg-[rgb(var(--card-muted))] text-foreground/70 hover:border-primary/20 hover:bg-muted/70 hover:text-foreground"}`}
           >
             {item.replaceAll("_", " ")}
           </button>
@@ -110,7 +110,7 @@ export function DateRangeFilter({
           Apply custom range
         </button>
       </div>
-      <p className="mt-3 text-sm text-foreground/62">
+      <p className="mt-3 text-sm text-foreground/60">
         Active window: {selection.label} ({selection.startDate.toLocaleDateString()} - {selection.endDate.toLocaleDateString()})
       </p>
     </div>

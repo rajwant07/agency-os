@@ -43,7 +43,7 @@ export function SimpleTable({
               rows.map((row, index) => (
                 <tr key={index} className="border-t border-border/70 transition hover:bg-muted/35">
                   {row.map((cell, cellIndex) => (
-                    <td key={`${index}-${cellIndex}`} className="px-4 py-3 text-foreground/78">
+                    <td key={`${index}-${cellIndex}`} className="px-4 py-3 text-foreground/80">
                       {cell}
                     </td>
                   ))}
