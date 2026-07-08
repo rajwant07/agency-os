@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { DateRangeFilter } from "@/components/filters/date-range-filter";
 import { MetricCard } from "@/components/dashboard/metric-card";
-import { PageHeader, PageSection } from "@/components/ui";
+import { PageHeader, PageSection, MetricGrid, PageStack } from "@/components/ui";
 import { demoBookings, demoClients, demoLeads, demoRevenueRules } from "@/lib/demo-data";
 import { calculateEstimatedRevenue } from "@/lib/revenue";
 
@@ -22,17 +22,17 @@ export default async function ClientDetailPage({
   const revenue = calculateEstimatedRevenue(bookings, demoRevenueRules);
 
   return (
-    <div className="space-y-6">
+    <PageStack>
       <PageHeader
         title={client.name}
         description="Single-client internal view. Production wiring should query Supabase with RLS-aware policies and server clients."
       />
       <DateRangeFilter />
-      <div className="grid gap-4 md:grid-cols-3">
+      <MetricGrid columns="three">
         <MetricCard label="Leads" value={String(leads.length)} />
         <MetricCard label="Bookings" value={String(bookings.length)} />
         <MetricCard label="Estimated Revenue" value={`$${revenue.toFixed(0)}`} />
-      </div>
+      </MetricGrid>
       <PageSection>
         <h3 className="text-lg font-semibold">GHL Sync Status</h3>
         <p className="mt-2 text-sm text-foreground/70">
@@ -40,6 +40,6 @@ export default async function ClientDetailPage({
           before the dashboard reads it.
         </p>
       </PageSection>
-    </div>
+    </PageStack>
   );
 }

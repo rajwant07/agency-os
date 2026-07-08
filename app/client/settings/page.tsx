@@ -1,12 +1,12 @@
-import { PageHeader, PageSection } from "@/components/ui";
+import { PageHeader, PageSection, PageStack } from "@/components/ui";
 
 export default function ClientSettingsPage() {
   return (
-    <div className="space-y-6">
-      <PageHeader title="Client Settings" description="Read-only client metadata view for the MVP." />
+    <PageStack>
+      <PageHeader title="Client Settings" description="Read-only client metadata view for the MVP." eyebrow="Client Portal" />
       <PageSection>
         <p className="text-sm text-foreground/70">TODO: surface client contact preferences, timezone, and safe account metadata.</p>
       </PageSection>
-    </div>
+    </PageStack>
   );
 }

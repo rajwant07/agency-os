@@ -1,6 +1,6 @@
 import { DateRangeFilter } from "@/components/filters/date-range-filter";
 import { SimpleTable } from "@/components/tables/simple-table";
-import { PageHeader } from "@/components/ui";
+import { PageHeader, PageStack } from "@/components/ui";
 import { filterAdsRowsByRange, getAdsFData } from "@/lib/data/dashboard";
 import { getDateRangeFromSearchParams } from "@/lib/dates";
 
@@ -30,7 +30,7 @@ export default async function DashboardCreativesPage({
   const adsRows = filterAdsRowsByRange(await getAdsFData(), dateFilter.range);
 
   return (
-    <div className="space-y-6">
+    <PageStack>
       <PageHeader
         title="Creative Intelligence"
         description="Creative performance is now pulled directly from `ads_fdata` using the live Supabase structure."
@@ -58,6 +58,6 @@ export default async function DashboardCreativesPage({
           ];
         })}
       />
-    </div>
+    </PageStack>
   );
 }

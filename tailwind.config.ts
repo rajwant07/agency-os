@@ -21,7 +21,7 @@ const config: Config = {
         danger: "rgb(var(--danger) / <alpha-value>)"
       },
       boxShadow: {
-        soft: "0 18px 50px rgba(5, 28, 20, 0.12)"
+        soft: "0 24px 70px rgba(15, 23, 42, 0.10)"
       },
       borderRadius: {
         xl: "1.25rem"

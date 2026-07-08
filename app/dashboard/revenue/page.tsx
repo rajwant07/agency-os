@@ -1,7 +1,7 @@
 import { DateRangeFilter } from "@/components/filters/date-range-filter";
 import { MetricCard } from "@/components/dashboard/metric-card";
 import { SimpleTable } from "@/components/tables/simple-table";
-import { PageHeader } from "@/components/ui";
+import { PageHeader, MetricGrid, PageStack } from "@/components/ui";
 import {
   filterGhlBookingsByRange,
   filterGhlRowsByRange,
@@ -41,17 +41,17 @@ export default async function DashboardRevenuePage({
   const clientNameById = new Map(clients.map((client) => [client.id, client.name]));
 
   return (
-    <div className="space-y-6">
+    <PageStack>
       <PageHeader
         title="Revenue Impact"
         description="Revenue is calculated in Supabase-backed app logic by matching booked lead tags to `revenue_rules`."
       />
       <DateRangeFilter preset={dateFilter.preset} customStart={dateFilter.customStart} customEnd={dateFilter.customEnd} />
-      <div className="grid gap-4 md:grid-cols-3">
+      <MetricGrid columns="three">
         <MetricCard label="Estimated Revenue" value={`$${estimatedRevenue.toFixed(0)}`} />
         <MetricCard label="Bookings Counted" value={String(bookingsCounted)} />
         <MetricCard label="Missing Revenue Rules" value={String(missingRules)} />
-      </div>
+      </MetricGrid>
       <SimpleTable
         columns={["Date", "Client", "Opportunity", "Tags", "Estimated Revenue"]}
         rows={
@@ -72,6 +72,6 @@ export default async function DashboardRevenuePage({
               ])
         }
       />
-    </div>
+    </PageStack>
   );
 }

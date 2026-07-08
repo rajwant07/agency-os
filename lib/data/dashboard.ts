@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { unstable_noStore as noStore } from "next/cache";
 import { createSupabaseAdminClient } from "@/lib/supabase/server";
 import {
@@ -55,7 +56,7 @@ function resolveClientNameMatch(clientNames: string[], rawClientName: string | n
   return clientNames.find((clientName) => namesLikelyMatch(clientName, rawClientName)) ?? safeString(rawClientName);
 }
 
-export async function getActiveClients() {
+export const getActiveClients = cache(async function getActiveClients() {
   noStore();
   const supabase = createSupabaseAdminClient();
   const { data, error } = await supabase.from("clients").select("*").order("name");
@@ -67,7 +68,7 @@ export async function getActiveClients() {
   const clients = (data ?? []) as Client[];
 
   return clients.filter((client) => !client.status || client.status === "active");
-}
+});
 
 export async function getClientNameFromProfile(profile: Profile) {
   if (!profile.client_id) {
@@ -88,7 +89,7 @@ export async function getClientNameFromProfile(profile: Profile) {
   return data?.name ?? null;
 }
 
-export async function getAdsFData(clientName?: string) {
+export const getAdsFData = cache(async function getAdsFData(clientName?: string) {
   noStore();
   const supabase = createSupabaseAdminClient();
   let query = supabase
@@ -108,9 +109,9 @@ export async function getAdsFData(clientName?: string) {
   }
 
   return (data ?? []) as AdsFDataRow[];
-}
+});
 
-export async function getGhlFData(clientName?: string) {
+export const getGhlFData = cache(async function getGhlFData(clientName?: string) {
   noStore();
   const supabase = createSupabaseAdminClient();
   let query = supabase.from("ghl_fdata").select("*").order("snapshot_date", { ascending: false }).order("client_name");
@@ -131,9 +132,9 @@ export async function getGhlFData(clientName?: string) {
   }
 
   return (data ?? []) as GhlFDataRow[];
-}
+});
 
-export async function getGhlBookingsData() {
+export const getGhlBookingsData = cache(async function getGhlBookingsData() {
   noStore();
   const supabase = createSupabaseAdminClient();
   const { data, error } = await supabase.from("ghl_bookings").select("*").order("booked_at", { ascending: false });
@@ -147,14 +148,14 @@ export async function getGhlBookingsData() {
   }
 
   return (data ?? []) as GhlBooking[];
-}
+});
 
 export async function getGhlLeadsData() {
   const result = await getGhlLeadsDataResult();
   return result.rows;
 }
 
-export async function getGhlLeadsDataResult() {
+export const getGhlLeadsDataResult = cache(async function getGhlLeadsDataResult() {
   noStore();
   const supabase = createSupabaseAdminClient();
   const { data, error } = await supabase.from("ghl_leads").select("*").order("lead_created_at", { ascending: false });
@@ -174,9 +175,9 @@ export async function getGhlLeadsDataResult() {
     rows: (data ?? []) as GhlLead[],
     tableMissing: false
   };
-}
+});
 
-export async function getRevenueRulesData() {
+export const getRevenueRulesData = cache(async function getRevenueRulesData() {
   noStore();
   const supabase = createSupabaseAdminClient();
   const { data, error } = await supabase.from("revenue_rules").select("*").order("tag_name");
@@ -190,7 +191,7 @@ export async function getRevenueRulesData() {
   }
 
   return (data ?? []) as RevenueRule[];
-}
+});
 
 export function getAdsRowDate(row: AdsFDataRow) {
   return parseDateValue(row.ad_live_date) ?? parseDateValue(row.date_assigned);

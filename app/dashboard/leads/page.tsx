@@ -2,7 +2,7 @@ import { ClientSelectFilter } from "@/components/filters/client-select-filter";
 import { DateRangeFilter } from "@/components/filters/date-range-filter";
 import { MetricCard } from "@/components/dashboard/metric-card";
 import { SimpleTable } from "@/components/tables/simple-table";
-import { PageHeader } from "@/components/ui";
+import { PageHeader, MetricGrid, PageStack, SectionHeader, StatusNotice } from "@/components/ui";
 import {
   countWonOpportunities,
   filterGhlBookingsByRange,
@@ -223,7 +223,7 @@ export default async function DashboardLeadsPage({
     : "Agency-wide GHL opportunity performance, source mix, and won-opportunity conversion from Supabase.";
 
   return (
-    <div className="space-y-6">
+    <PageStack>
       <PageHeader title={pageTitle} description={pageDescription} />
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
         <DateRangeFilter
@@ -236,7 +236,7 @@ export default async function DashboardLeadsPage({
           clients={clients.map((client) => ({ id: client.id, name: client.name }))}
         />
       </div>
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <MetricGrid columns="four">
         <MetricCard label="Total Leads" value={String(totalLeads)} />
         <MetricCard label="Won Leads / Bookings" value={String(totalBookings)} />
         <MetricCard label="Conversion Rate" value={`${conversionRate.toFixed(1)}%`} />
@@ -245,8 +245,8 @@ export default async function DashboardLeadsPage({
           value={String(sourceRows.length)}
           hint={selectedClient ? selectedClient.name : "All active clients"}
         />
-      </div>
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-2">
+      </MetricGrid>
+      <MetricGrid columns="two">
         <MetricCard
           label="Selected Client"
           value={selectedClient?.name ?? "All"}
@@ -257,22 +257,17 @@ export default async function DashboardLeadsPage({
           value={dateFilter.range.label}
           hint={`${dateFilter.range.startDate.toLocaleDateString()} - ${dateFilter.range.endDate.toLocaleDateString()} (${reportTimeZone})`}
         />
-      </div>
+      </MetricGrid>
       {leadDataResult.tableMissing ? (
-        <div className="rounded-[28px] border border-danger/20 bg-danger/6 p-5 shadow-soft">
-          <p className="text-sm font-semibold text-danger">Raw GHL leads table is missing in the live Supabase project.</p>
-          <p className="mt-2 text-sm text-foreground/72">
-            This page needs `public.ghl_leads` to show per-client totals, source categories, and date-filtered opportunity details.
-          </p>
-        </div>
+        <StatusNotice tone="danger" title="Raw GHL leads table is missing in the live Supabase project.">
+          This page needs `public.ghl_leads` to show per-client totals, source categories, and date-filtered opportunity details.
+        </StatusNotice>
       ) : null}
       <div className="space-y-3">
-        <div>
-          <h2 className="text-lg font-semibold">Lead Sources</h2>
-          <p className="text-sm text-foreground/65">
-            Source-wise opportunity creation and won-opportunity performance grouped from GoHighLevel.
-          </p>
-        </div>
+        <SectionHeader
+          title="Lead Sources"
+          description="Source-wise opportunity creation and won-opportunity performance grouped from GoHighLevel."
+        />
         <SimpleTable
           columns={["Source", "Leads", "Bookings (Won Leads)", "Conversion", "Share Of All Leads"]}
           rows={sourceRows.map((row) => [
@@ -285,17 +280,15 @@ export default async function DashboardLeadsPage({
         />
       </div>
       <div className="space-y-3">
-        <div>
-          <h2 className="text-lg font-semibold">Daily Opportunity Performance</h2>
-          <p className="text-sm text-foreground/65">
-            Leads are grouped by opportunity created date, and won opportunities use won rows when available, otherwise won lead rows.
-          </p>
-        </div>
+        <SectionHeader
+          title="Daily Opportunity Performance"
+          description="Leads are grouped by opportunity created date, and won opportunities use won rows when available, otherwise won lead rows."
+        />
         <SimpleTable
           columns={["Date", "Leads Created", "Won Opportunities", "Conversion"]}
           rows={buildDailyRows(filteredLeads, filteredBookings, reportTimeZone)}
         />
       </div>
-    </div>
+    </PageStack>
   );
 }

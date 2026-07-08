@@ -1,7 +1,7 @@
 import { DateRangeFilter } from "@/components/filters/date-range-filter";
 import { MetricCard } from "@/components/dashboard/metric-card";
 import { SimpleTable } from "@/components/tables/simple-table";
-import { PageHeader } from "@/components/ui";
+import { PageHeader, MetricGrid, PageStack } from "@/components/ui";
 import { requireClientProfile } from "@/lib/auth/session";
 import { countWonOpportunities } from "@/lib/data/dashboard";
 import { getDateKeyFromValue, getDateRangeFromSearchParams } from "@/lib/dates";
@@ -90,14 +90,14 @@ export default async function ClientLeadsPage({
   );
 
   return (
-    <div className="space-y-6">
-      <PageHeader title={`${client.name} Leads`} description="Daily lead and won-lead totals scoped to your client only." />
+    <PageStack>
+      <PageHeader title={`${client.name} Leads`} description="Daily lead and won-lead totals scoped to your client only." eyebrow="Client Portal" />
       <DateRangeFilter preset={dateFilter.preset} customStart={dateFilter.customStart} customEnd={dateFilter.customEnd} />
-      <div className="grid gap-4 md:grid-cols-3">
+      <MetricGrid columns="three">
         <MetricCard label="Total Leads" value={String(totalLeads)} />
         <MetricCard label="Won Leads / Bookings" value={String(totalBookings)} />
         <MetricCard label="Estimated Revenue" value={`$${estimatedRevenue.toFixed(0)}`} />
-      </div>
+      </MetricGrid>
       <SimpleTable
         columns={["Date", "Leads", "Won Leads", "Conversion Rate", "Estimated Revenue"]}
         rows={dateKeys.map((date) => {
@@ -113,6 +113,6 @@ export default async function ClientLeadsPage({
           ];
         })}
       />
-    </div>
+    </PageStack>
   );
 }

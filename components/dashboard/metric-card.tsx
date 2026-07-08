@@ -1,18 +1,32 @@
+import { clsx } from "clsx";
+
 export function MetricCard({
   label,
   value,
-  hint
+  hint,
+  tone = "primary",
+  className
 }: {
   label: string;
   value: string;
   hint?: string;
+  tone?: "primary" | "accent" | "neutral";
+  className?: string;
 }) {
+  const toneStyles = {
+    primary: "bg-primary/10 text-primary",
+    accent: "bg-accent-soft text-primary",
+    neutral: "bg-muted text-foreground/55"
+  };
+
   return (
-    <div className="relative overflow-hidden rounded-[26px] border border-border/70 bg-card/90 p-5 shadow-soft backdrop-blur">
-      <div className="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,rgba(0,244,143,0.18),rgba(0,244,143,0.7),rgba(0,244,143,0.18))]" />
-      <p className="text-sm font-medium text-foreground/62">{label}</p>
-      <p className="mt-3 text-3xl font-semibold tracking-tight">{value}</p>
-      {hint ? <p className="mt-2 text-xs text-foreground/55">{hint}</p> : null}
+    <div className={clsx("rounded-[26px] bg-card p-5 shadow-soft ring-1 ring-border/70", className)}>
+      <div className="flex items-start justify-between gap-4">
+        <p className="text-sm font-semibold text-foreground/60">{label}</p>
+        <span className={clsx("mt-0.5 size-3 rounded-full", toneStyles[tone])} aria-hidden="true" />
+      </div>
+      <p className="mt-4 text-3xl font-bold tracking-tight text-foreground">{value}</p>
+      {hint ? <p className="mt-2 text-xs leading-5 text-foreground/55">{hint}</p> : null}
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import { DateRangeFilter } from "@/components/filters/date-range-filter";
 import { SimpleTable } from "@/components/tables/simple-table";
-import { PageHeader } from "@/components/ui";
+import { PageHeader, PageStack } from "@/components/ui";
 import { requireClientProfile } from "@/lib/auth/session";
 import { getDateRangeFromSearchParams } from "@/lib/dates";
 import { filterClientPortalDataByRange, getClientPortalAdsData, getClientPortalClient } from "@/lib/data/client-portal";
@@ -35,8 +35,8 @@ export default async function ClientCreativesPage({
   const filtered = filterClientPortalDataByRange(adsRows, [], [], dateFilter.range);
 
   return (
-    <div className="space-y-6">
-      <PageHeader title={`${client.name} Creatives`} description="Creative performance filtered to your client-specific aliases and video patterns." />
+    <PageStack>
+      <PageHeader title={`${client.name} Creatives`} description="Creative performance filtered to your client-specific aliases and video patterns." eyebrow="Client Portal" />
       <DateRangeFilter preset={dateFilter.preset} customStart={dateFilter.customStart} customEnd={dateFilter.customEnd} />
       <SimpleTable
         columns={["Date", "Video", "Campaign", "Clicks", "Spend", "Leads", "CTR", "CPC"]}
@@ -51,6 +51,6 @@ export default async function ClientCreativesPage({
           `$${numberOrZero(row.ad_cpc).toFixed(2)}`
         ])}
       />
-    </div>
+    </PageStack>
   );
 }

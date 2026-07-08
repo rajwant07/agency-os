@@ -16,29 +16,32 @@ export function ChartCard({
   const total = rows.reduce((sum, row) => sum + numberOrZero(row.ad_spend), 0);
 
   return (
-    <div className="rounded-xl border bg-card p-5 shadow-soft">
-      <div className="flex items-center justify-between">
+    <div className="rounded-[30px] bg-card p-6 shadow-soft ring-1 ring-border/70">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h3 className="text-lg font-semibold">{title}</h3>
-          <p className="text-sm text-foreground/65">{description}</p>
+          <p className="text-xs font-bold uppercase tracking-[0.24em] text-primary/70">{title}</p>
+          <p className="mt-2 text-sm leading-6 text-foreground/60">{description}</p>
         </div>
-        <p className="text-sm text-primary">Total spend ${total.toFixed(0)}</p>
+        <p className="rounded-full bg-muted px-3 py-1.5 text-sm font-bold text-primary">Total spend ${total.toFixed(0)}</p>
       </div>
-      <div className="mt-5 grid grid-cols-4 gap-3">
+      <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {rows.slice(0, 4).map((row) => {
           const spend = numberOrZero(row.ad_spend);
+          const width = total ? Math.min((spend / total) * 100 * 4, 100) : 0;
+
           return (
-          <div key={row.id} className="rounded-lg bg-muted p-3">
-            <p className="text-xs text-foreground/55">{row.video_name ?? "Untitled"}</p>
-            <div className="mt-3 h-24 rounded-md bg-primary/10">
-              <div
-                className="h-full rounded-md bg-primary"
-                style={{ width: `${total ? Math.min((spend / total) * 100 * 4, 100) : 0}%` }}
-              />
+            <div key={row.id} className="rounded-3xl bg-[rgb(var(--card-muted))]/70 p-4 ring-1 ring-border/70">
+              <p className="truncate text-xs font-semibold text-foreground/55">{row.video_name ?? "Untitled"}</p>
+              <div className="mt-4 h-24 overflow-hidden rounded-2xl bg-muted">
+                <div
+                  className="h-full rounded-2xl bg-[linear-gradient(180deg,rgb(var(--primary)),rgb(var(--accent)))]"
+                  style={{ width: `${width}%` }}
+                />
+              </div>
+              <p className="mt-3 text-sm font-bold text-foreground">${spend.toFixed(0)}</p>
             </div>
-            <p className="mt-2 text-sm font-medium">${spend.toFixed(0)}</p>
-          </div>
-        )})}
+          );
+        })}
       </div>
     </div>
   );
