@@ -38,10 +38,10 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/85 px-3 py-2 text-sm font-medium text-foreground shadow-soft backdrop-blur transition hover:border-primary/40 hover:bg-card"
+      className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card px-3 py-2 text-sm font-semibold text-foreground shadow-sm transition hover:border-primary/30 hover:bg-muted/60"
       aria-label={mounted ? `Switch to ${theme === "dark" ? "light" : "dark"} mode` : "Toggle theme"}
     >
-      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary">
+      <span className="flex size-8 items-center justify-center rounded-full bg-muted text-primary">
         {theme === "dark" ? (
           <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
             <path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm0-16a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 16a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1Zm10-6a1 1 0 0 1-1 1h-2a1 1 0 1 1 0-2h2a1 1 0 0 1 1 1ZM5 12a1 1 0 0 1-1 1H2a1 1 0 1 1 0-2h2a1 1 0 0 1 1 1Zm12.95-6.364a1 1 0 0 1 0 1.414l-1.414 1.414a1 1 0 0 1-1.414-1.414l1.414-1.414a1 1 0 0 1 1.414 0ZM8.878 15.708a1 1 0 0 1 0 1.414l-1.414 1.414A1 1 0 0 1 6.05 17.12l1.414-1.414a1 1 0 0 1 1.414 0Zm8.072 2.828a1 1 0 0 1-1.414 0l-1.414-1.414a1 1 0 1 1 1.414-1.414l1.414 1.414a1 1 0 0 1 0 1.414ZM8.878 8.292a1 1 0 0 1-1.414 0L6.05 6.878a1 1 0 0 1 1.414-1.414l1.414 1.414a1 1 0 0 1 0 1.414Z" />

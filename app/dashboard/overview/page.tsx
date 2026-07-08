@@ -1,7 +1,7 @@
 import { MetricCard } from "@/components/dashboard/metric-card";
 import { DateRangeFilter } from "@/components/filters/date-range-filter";
 import { SimpleTable } from "@/components/tables/simple-table";
-import { PageHeader } from "@/components/ui";
+import { PageHeader, MetricGrid, PageStack } from "@/components/ui";
 import {
   calculateMetricsFromLiveData,
   filterAdsRowsByRange,
@@ -44,13 +44,13 @@ export default async function DashboardOverviewPage({
   const clientPerformance = summarizeClientPerformance(clients, filteredAdsRows, filteredGhlLeads, filteredBookings);
 
   return (
-    <div className="space-y-6">
+    <PageStack>
       <PageHeader
         title="Agency Overview"
         description="Internal performance snapshot across all clients, using Supabase as the reporting layer."
       />
       <DateRangeFilter preset={dateFilter.preset} customStart={dateFilter.customStart} customEnd={dateFilter.customEnd} />
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <MetricGrid columns="four">
         <MetricCard label="Total Clients" value={String(clients.length)} />
         <MetricCard label="Total Spend" value={`$${metrics.totalSpend.toFixed(0)}`} />
         <MetricCard label="Total Leads" value={String(metrics.totalLeads)} />
@@ -59,7 +59,7 @@ export default async function DashboardOverviewPage({
         <MetricCard label="Estimated Revenue" value={`$${estimatedRevenueFromBookings.toFixed(0)}`} />
         <MetricCard label="Average CPC" value={`$${metrics.averageCpc.toFixed(2)}`} />
         <MetricCard label="Cost Per Lead" value={`$${(metrics.totalLeads ? metrics.totalSpend / metrics.totalLeads : 0).toFixed(2)}`} />
-      </div>
+      </MetricGrid>
       <SimpleTable
         columns={["Client", "Health", "Spend", "Leads", "Bookings", "Conversion", "Estimated Revenue"]}
         rows={clients.map((client) => {
@@ -85,6 +85,6 @@ export default async function DashboardOverviewPage({
           row.final_file ?? "-"
         ])}
       />
-    </div>
+    </PageStack>
   );
 }

@@ -1,4 +1,4 @@
-import { PageHeader, PageSection } from "@/components/ui";
+import { PageHeader, PageSection, PageStack } from "@/components/ui";
 
 const items = [
   "Users placeholder",
@@ -10,7 +10,7 @@ const items = [
 
 export default function DashboardSettingsPage() {
   return (
-    <div className="space-y-6">
+    <PageStack>
       <PageHeader
         title="Settings"
         description="Owner/admin-only area for operational configuration. Store client GHL location IDs and encrypted per-client PI keys in Supabase, but never expose raw tokens to the frontend."
@@ -18,10 +18,10 @@ export default function DashboardSettingsPage() {
       <PageSection>
         <div className="grid gap-3">
           {items.map((item) => (
-            <div key={item} className="rounded-lg bg-muted p-4 text-sm">{item}</div>
+            <div key={item} className="rounded-2xl bg-card-muted/70 px-4 py-3 text-sm font-semibold text-foreground/70 ring-1 ring-border/70">{item}</div>
           ))}
         </div>
       </PageSection>
-    </div>
+    </PageStack>
   );
 }

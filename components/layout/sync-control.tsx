@@ -21,7 +21,7 @@ function SyncButton() {
     <button
       type="submit"
       disabled={pending}
-      className="inline-flex min-w-[112px] items-center justify-center rounded-full border border-primary/30 bg-[linear-gradient(135deg,rgba(0,244,143,0.18),rgba(0,244,143,0.08))] px-4 py-2 text-sm font-semibold text-foreground shadow-soft transition hover:border-primary/50 hover:bg-[linear-gradient(135deg,rgba(0,244,143,0.24),rgba(0,244,143,0.12))] disabled:cursor-not-allowed disabled:opacity-70"
+      className="inline-flex min-w-[96px] items-center justify-center rounded-full border border-primary/15 bg-muted/70 px-4 py-2.5 text-sm font-bold text-primary shadow-sm transition hover:border-primary/30 hover:bg-muted disabled:cursor-not-allowed disabled:opacity-70"
     >
       {pending ? "Syncing..." : "Sync"}
     </button>
@@ -46,13 +46,11 @@ export function SyncControl({ scope }: { scope: SyncActionScope }) {
       </form>
       {state.message ? (
         <div
-          className={`max-w-[360px] rounded-[22px] border px-4 py-3 text-sm shadow-soft backdrop-blur ${
-            state.ok
-              ? "border-primary/20 bg-[linear-gradient(180deg,rgba(0,244,143,0.12),rgba(0,244,143,0.03))]"
-              : "border-danger/20 bg-danger/8"
+          className={`max-w-[360px] rounded-[24px] border bg-card px-4 py-3 text-sm shadow-soft ${
+            state.ok ? "border-primary/15 text-foreground ring-1 ring-accent/15" : "border-danger/20 text-foreground ring-1 ring-danger/10"
           }`}
         >
-          <p className="font-semibold">{state.message}</p>
+          <p className={`font-semibold ${state.ok ? "text-primary" : "text-danger"}`}>{state.message}</p>
           {state.ok ? (
             <p className="mt-1 text-foreground/70">
               {state.successfulClients}/{state.syncedClients} client syncs succeeded
@@ -62,9 +60,9 @@ export function SyncControl({ scope }: { scope: SyncActionScope }) {
           {state.results.length ? (
             <div className="mt-3 space-y-2">
               {state.results.slice(0, 3).map((result) => (
-                <div key={`${result.client_name}-${result.status}`} className="rounded-2xl border border-border/60 bg-background/55 px-3 py-2">
+                <div key={`${result.client_name}-${result.status}`} className="rounded-2xl border border-border/70 bg-card-muted/70 px-3 py-2">
                   <p className="text-sm font-medium">{result.client_name}</p>
-                  <p className="mt-1 text-xs uppercase tracking-[0.22em] text-foreground/55">{result.status}</p>
+                  <p className="mt-1 text-xs uppercase tracking-[0.22em] text-foreground/50">{result.status}</p>
                   {result.status === "success" ? (
                     <p className="mt-1 text-xs text-foreground/68">
                       Leads {result.total_leads ?? 0} | Bookings {result.total_bookings ?? 0}

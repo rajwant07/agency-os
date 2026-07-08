@@ -1,7 +1,7 @@
 import { MetricCard } from "@/components/dashboard/metric-card";
 import { DateRangeFilter } from "@/components/filters/date-range-filter";
 import { SimpleTable } from "@/components/tables/simple-table";
-import { PageHeader } from "@/components/ui";
+import { PageHeader, MetricGrid, PageStack } from "@/components/ui";
 import {
   calculateMetricsFromLiveData,
   filterGhlBookingsByRange
@@ -50,13 +50,14 @@ export default async function ClientOverviewPage({
     : metrics.estimatedRevenue;
 
   return (
-    <div className="space-y-6">
+    <PageStack>
       <PageHeader
         title={`${client.name} Overview`}
         description="This portal shows only your client-scoped creative, lead, booking, and revenue data from Supabase."
+        eyebrow="Client Portal"
       />
       <DateRangeFilter preset={dateFilter.preset} customStart={dateFilter.customStart} customEnd={dateFilter.customEnd} />
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <MetricGrid columns="four">
         <MetricCard label="Total Leads" value={String(metrics.totalLeads)} />
         <MetricCard label="Total Bookings" value={String(metrics.totalBookings)} />
         <MetricCard label="Conversion Rate" value={`${metrics.conversionRate.toFixed(1)}%`} />
@@ -65,7 +66,7 @@ export default async function ClientOverviewPage({
         <MetricCard label="Clicks" value={String(metrics.totalClicks)} />
         <MetricCard label="Average CTR" value={`${metrics.averageCtr.toFixed(2)}%`} />
         <MetricCard label="Average CPC" value={`$${metrics.averageCpc.toFixed(2)}`} />
-      </div>
+      </MetricGrid>
       <SimpleTable
         columns={["Date", "Creative", "Campaign", "Spend", "Clicks", "Leads"]}
         rows={filtered.adsRows.slice(0, 12).map((row) => [
@@ -77,6 +78,6 @@ export default async function ClientOverviewPage({
           row.ad_actions_lead ?? 0
         ])}
       />
-    </div>
+    </PageStack>
   );
 }

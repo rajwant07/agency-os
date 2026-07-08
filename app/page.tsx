@@ -2,22 +2,39 @@ import Link from "next/link";
 
 export default function HomePage() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-5xl flex-col justify-center px-6 py-16">
-      <p className="text-xs font-semibold uppercase tracking-[0.4em] text-primary/60">Phase 1 MVP</p>
-      <h1 className="mt-4 max-w-3xl text-5xl font-semibold leading-tight">
-        Agency Dashboard OS with backend-only GoHighLevel sync architecture.
-      </h1>
-      <p className="mt-6 max-w-2xl text-lg text-foreground/70">
-        Supabase is the source of truth, client access is enforced with RLS, and GoHighLevel data is designed to flow
-        through server-side sync routes instead of the browser.
-      </p>
-      <div className="mt-8 flex gap-4">
-        <Link className="rounded-full bg-primary px-5 py-3 text-sm font-medium text-white" href="/login">
-          Open login
-        </Link>
-        <Link className="rounded-full border px-5 py-3 text-sm font-medium" href="/dashboard/overview">
-          View internal demo
-        </Link>
+    <main className="min-h-screen px-4 py-8 sm:px-6">
+      <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-6xl items-center">
+        <section className="w-full overflow-hidden rounded-[34px] bg-card p-6 shadow-soft ring-1 ring-border/70 sm:p-10">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-center">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.34em] text-primary/70">Phase 1 MVP</p>
+              <h1 className="mt-4 max-w-3xl text-5xl font-bold leading-tight tracking-tight text-foreground">
+                Agency Dashboard OS with backend-only GoHighLevel sync architecture.
+              </h1>
+              <p className="mt-6 max-w-2xl text-lg leading-8 text-foreground/65">
+                Supabase is the source of truth, client access is enforced with RLS, and GoHighLevel data is designed to flow
+                through server-side sync routes instead of the browser.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Link className="rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow-sm transition hover:bg-primary/90" href="/login">
+                  Open login
+                </Link>
+                <Link className="rounded-full border border-border/70 bg-card px-5 py-3 text-sm font-bold text-foreground/72 shadow-sm transition hover:border-primary/30 hover:bg-muted/60 hover:text-primary" href="/dashboard/overview">
+                  View internal demo
+                </Link>
+              </div>
+            </div>
+            <div className="rounded-[30px] bg-[linear-gradient(135deg,rgba(241,238,255,0.95),rgba(224,242,254,0.9))] p-5 ring-1 ring-border/70">
+              <div className="space-y-3">
+                {["Client-scoped RLS", "Server-side GHL sync", "Internal and client portals"].map((item) => (
+                  <div key={item} className="rounded-2xl bg-card/80 px-4 py-3 text-sm font-semibold text-foreground/70 shadow-sm">
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
     </main>
   );

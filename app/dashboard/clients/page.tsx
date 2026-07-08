@@ -1,5 +1,5 @@
 import { SimpleTable } from "@/components/tables/simple-table";
-import { PageHeader } from "@/components/ui";
+import { PageHeader, PageStack } from "@/components/ui";
 import {
   getActiveClients,
   getAdsFData,
@@ -21,7 +21,7 @@ export default async function DashboardClientsPage() {
   const summaries = summarizeClientPerformance(clients, adsRows, ghlLeads, ghlBookings);
 
   return (
-    <div className="space-y-6">
+    <PageStack>
       <PageHeader
         title="Clients"
         description="Client performance summary using Supabase as the reporting layer."
@@ -40,6 +40,6 @@ export default async function DashboardClientsPage() {
           ];
         })}
       />
-    </div>
+    </PageStack>
   );
 }
